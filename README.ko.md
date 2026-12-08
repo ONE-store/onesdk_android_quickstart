@@ -113,6 +113,19 @@ SDK의 동작은 로그로 확인할 수 있습니다: `adb logcat -s OneSDK`.
 - **아이템은 `purchaseToken`마다 한 번, 구매 수량(`PurchaseData.quantity()`)만큼 지급합니다.** 같은 구매가 여러 번 들어올 수 있습니다.
 - **앱이 시작할 때 확인되지 않은 구매를 마무리합니다.** 시작할 때 구매 내역을 조회하면, 앱이 닫혀 중단된 구매도 사용자가 요청하지 않아도 마무리됩니다.
 
+실제 앱에서는 구매가 어디서 들어오든 같은 단계를 거칩니다.
+
+```mermaid
+flowchart TD
+  buy["purchase(…) 결과<br/>PurchaseFlow.buy"] --> handle
+  listener["구매 업데이트 리스너<br/>PurchaseRestore.onPurchasesUpdated"] --> handle
+  query["앱 시작 때 queryPurchases<br/>PurchaseRestore.load"] --> handle
+  handle{"PurchaseFlow.handle<br/>purchase.state()"} -->|PURCHASED| verify["서버에서 검증<br/>purchaseToken"]
+  handle -->|PENDING 등| none["지급하지 않음<br/>대기 중인 구매는 결제되면 다시 들어옴"]
+  verify --> give["아이템 지급<br/>purchaseToken마다 한 번"]
+  give --> confirm["consume: 코인 묶음<br/>acknowledge: 구독, 월정액<br/>3일 안에"]
+```
+
 이 샘플은 호출을 하나씩 보여 주려고 이 단계들을 나누었습니다. 결제 화면은 구매만 하고, 구매 내역 화면에서 `consume`이나 `acknowledge`를 부릅니다. 아이템은 지급하지 않습니다. 구매 내역은 구매 내역 화면을 열 때마다, 그리고 목록을 아래로 당길 때 조회합니다.
 
 그 밖에:

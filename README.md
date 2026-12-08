@@ -113,6 +113,19 @@ Purchases:
 - **Give the item once per `purchaseToken`**, by the quantity on the purchase (`PurchaseData.quantity()`). The same purchase can arrive more than once.
 - **Finish unconfirmed purchases when the app starts.** Query purchases at start, so purchases interrupted by a closed app are finished without the user asking.
 
+In your app, every purchase goes through the same steps, wherever it comes from:
+
+```mermaid
+flowchart TD
+  buy["Result of purchase(…)<br/>PurchaseFlow.buy"] --> handle
+  listener["Purchase update listener<br/>PurchaseRestore.onPurchasesUpdated"] --> handle
+  query["queryPurchases when the app starts<br/>PurchaseRestore.load"] --> handle
+  handle{"PurchaseFlow.handle<br/>purchase.state()"} -->|PURCHASED| verify["Verify on your server<br/>with purchaseToken"]
+  handle -->|PENDING and others| none["Give nothing<br/>a pending purchase arrives again when paid"]
+  verify --> give["Give the item<br/>once per purchaseToken"]
+  give --> confirm["consume: coin packs<br/>acknowledge: subscriptions, monthly pass<br/>within 3 days"]
+```
+
 This sample splits these steps so you can see each call on its own: the Purchase screen only buys, and the Purchases screen calls `consume` or `acknowledge`. It gives no items. It queries purchases each time the Purchases screen opens and when you pull its list down.
 
 Also:
