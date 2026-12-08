@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher name of the Google Play build, so both builds can be told apart on one device. Screens use home_title -->
+<resources>
+    <string name="app_name" translatable="false">ONEsdk Quickstart for Google Play</string>
+</resources>

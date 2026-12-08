@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Screen text in English (default). Korean is in values-ko. Code labels (method and file names) are written in the screens, not here -->
+<resources>
+    <!-- Launcher name; each build flavor overrides it with its store (src/<flavor>/res) -->
+    <string name="app_name" translatable="false">ONEsdk Quickstart</string>
+    <string name="home_title" translatable="false">ONEsdk Quickstart</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_restore">Purchases</string>
+    <string name="nav_extensions">Extensions</string>
+    <string name="ok">OK</string>
+    <string name="retry">Retry</string>
+    <string name="none">none</string>
+    <string name="store_onestore">ONE store</string>
+    <string name="store_googleplay">Google Play</string>
+
+    <!-- Home -->
+    <string name="home_features">Features</string>
+    <string name="home_features_disabled">Features — available once connected</string>
+    <!-- %1$s: SDK BOM version, %2$s: build flavor (onestore, googleplay), %3$s: build type (debug, release) -->
+    <string name="home_footer">ONEsdk %1$s · %2$s · %3$s</string>
+    <string name="conn_waiting_title">Waiting for the license key</string>
+    <string name="conn_waiting_body">Purchases start once the key arrives. If it never does, see \"Running this sample\" in the README</string>
+    <!-- %1$s: store name -->
+    <string name="conn_connecting_title">Connecting to %1$s</string>
+    <!-- %1$s: store name -->
+    <string name="conn_connected_title">Connected to %1$s</string>
+    <string name="conn_connected_body">Ready to take payments</string>
+    <string name="conn_sign_in_title">Sign in to ONE store</string>
+    <string name="conn_sign_in_body">Sign in to the ONE store app with your test ID, then connect again</string>
+    <string name="conn_update_title">Update ONE store</string>
+    <string name="conn_update_body">Install or update the ONE store service, then connect again</string>
+    <string name="conn_enable_title">Turn on the ONE store app</string>
+    <string name="conn_enable_body">The ONE store app is turned off. Turn it on in the system settings, then connect again</string>
+    <!-- %1$s: store name -->
+    <string name="conn_failed_title">Can\'t connect to %1$s</string>
+    <string name="conn_failed_body">Try again later</string>
+    <string name="conn_sign_in">Sign in</string>
+    <string name="conn_update">Update</string>
+    <string name="conn_reconnect">Reconnect</string>
+    <string name="feature_purchase">Purchase</string>
+    <string name="feature_purchase_desc">Query · buy · purchase options</string>
+    <string name="feature_restore">Purchases</string>
+    <string name="feature_restore_desc">Owned purchases · consume · acknowledge</string>
+    <string name="feature_extensions">Store extensions</string>
+    <string name="feature_extensions_desc_onestore">ONE store · license · sign-in · update · store code</string>
+    <string name="feature_extensions_desc_googleplay">Google Play · account IDs</string>
+    <string name="feature_extensions_desc_offline">Sign-in and update work without a connection</string>
+
+    <!-- Purchase -->
+    <string name="purchase_title">Purchase</string>
+    <string name="section_coins">Coin packs</string>
+    <string name="section_subs">Character subscriptions</string>
+    <string name="section_monthly">Monthly pass · ONE store only</string>
+    <string name="subscribed">Subscribed</string>
+    <!-- %1$s: error code -->
+    <string name="products_failed">Couldn\'t load products · %1$s</string>
+    <string name="products_empty">The store returned no products. Check that the products in Products.kt are registered in the store</string>
+    <string name="purchase_footnote">Names and prices come from the store (ProductDetails.formattedPrice), in the store\'s currency. Purchases are consumed or acknowledged in Purchases. The server verification hook is marked in PurchaseFlow.kt.</string>
+    <!-- %1$s: product name -->
+    <string name="event_purchased">Purchase complete: %1$s</string>
+    <!-- %1$s: product name -->
+    <string name="event_pending">%1$s: payment pending. Finish it in Purchases once it is paid</string>
+    <string name="failed_payment">Payment failed. Check your payment method</string>
+    <string name="failed_try_later">The store is not available now. Try again later</string>
+    <string name="failed_owned">You already own this. Finish it in Purchases</string>
+    <string name="failed_store_action">Action needed in the ONE store app. Go back to Home</string>
+    <string name="failed_generic">Purchase failed</string>
+
+    <!-- Purchase options sheet -->
+    <string name="kind_consumable">Consumable</string>
+    <string name="kind_subscription">Subscription</string>
+    <string name="kind_monthly">Monthly</string>
+    <string name="quantity">Quantity</string>
+    <string name="quantity_on_payment_screen">Quantity is chosen on the Google Play payment screen.</string>
+    <string name="developer_payload">Developer payload</string>
+    <string name="developer_payload_help">Returned unchanged on the purchase</string>
+    <!-- %1$d: bytes used, %2$d: limit -->
+    <string name="bytes_counter">Bytes %1$d / %2$d</string>
+    <!-- %1$d: characters used, %2$d: limit -->
+    <string name="chars_counter">%1$d / %2$d</string>
+    <string name="more_options">More options</string>
+    <string name="more_options_onestore_desc">Promotion · product name</string>
+    <string name="more_options_play_desc">Offer ID · profile ID · personalized price</string>
+    <string name="game_user_id">Game user ID for promotion</string>
+    <string name="apply">Apply</string>
+    <string name="product_name">Product name on payment screen</string>
+    <string name="product_name_help">Leave empty to use the registered name</string>
+    <string name="base_plan_id">Base plan ID</string>
+    <string name="base_plan_help">Required when the subscription has more than one base plan</string>
+    <string name="purchase_option_id">Purchase option ID</string>
+    <string name="purchase_option_help">Required when the product has more than one purchase option</string>
+    <string name="account_id">Obfuscated account ID</string>
+    <string name="account_id_help">A hash, not personal data</string>
+    <string name="offer_id">Offer ID</string>
+    <string name="profile_id">Obfuscated profile ID</string>
+    <string name="offer_personalized">Personalized price</string>
+    <string name="buy">Buy</string>
+    <!-- %1$s: total price, for example ₩6,600 -->
+    <string name="buy_total">Buy · %1$s</string>
+    <string name="subscribe">Subscribe</string>
+
+    <!-- Change subscription sheet -->
+    <!-- %1$s: name of the current subscription -->
+    <string name="change_from">Change from %1$s</string>
+    <string name="change_note">Shown only when another subscription is owned. Buying without replacing charges both.</string>
+    <string name="replacement_mode">Replacement mode</string>
+    <string name="mode_charge_prorated_price">Switches now and charges the remaining difference. Billing date stays the same. Upgrades only.</string>
+    <string name="mode_with_time_proration">Switches now. The unused time is credited toward the new subscription.</string>
+    <string name="mode_without_proration">Switches now. The new price starts on the next billing date.</string>
+    <string name="mode_deferred">Switches on the next billing date. Use it for downgrades.</string>
+    <string name="mode_charge_full_price">Switches now and charges the full new price. The unused time is credited.</string>
+    <string name="change_subscription">Change subscription</string>
+
+    <!-- Purchases -->
+    <string name="restore_desc">Purchases the store returns for this account (queryPurchases): ones not consumed or acknowledged yet, coin packs not consumed yet, and active subscriptions. Finish the ones that still need it.</string>
+    <!-- %1$d: number of purchases found -->
+    <string name="restore_found">Purchases: %1$d</string>
+    <!-- %1$d: purchases, %2$d: purchases that still need consume or acknowledge -->
+    <string name="restore_found_unfinished">Purchases: %1$d · to finish: %2$d</string>
+    <string name="restore_none">No purchases</string>
+    <!-- %1$s: error code -->
+    <string name="restore_failed">Couldn\'t read purchases · %1$s</string>
+    <string name="restore_pending">Pending</string>
+    <string name="restore_not_confirmed">Not confirmed</string>
+    <string name="restore_refund_warning">Refunded if not confirmed within 3 days</string>
+    <string name="restore_pending_note">Arrives through the listener once payment completes.</string>
+    <string name="restore_acknowledge" translatable="false">acknowledge</string>
+    <string name="restore_consume" translatable="false">consume</string>
+    <!-- %1$s: consume or acknowledge, %2$s: product name -->
+    <string name="confirm_done">%1$s done: %2$s</string>
+    <!-- %1$s: consume or acknowledge, %2$s: product name -->
+    <string name="confirm_failed">%1$s failed: %2$s</string>
+    <string name="restore_not_consumed">Not consumed</string>
+    <string name="restore_acknowledged">Acknowledged</string>
+    <string name="restore_acknowledged_note">Acknowledged, so it will not be refunded. Consume it so it can be bought again.</string>
+
+    <!-- Store extensions -->
+    <string name="ext_null_note_onestore">Returns null on other store builds, so this screen only appears in the ONE store build.</string>
+    <string name="ext_null_note_googleplay">Same menu as the ONE store build. Only the content differs.</string>
+    <string name="license_no_key">No license key, so the license cannot be checked</string>
+    <string name="group_license">License</string>
+    <string name="license_check_cached">Check license</string>
+    <string name="license_check_strict">Check license without cache</string>
+    <string name="account_ids_read">Read account identifiers</string>
+    <!-- %1$s: obfuscated account ID, %2$s: obfuscated profile ID ("none" if not set) -->
+    <string name="account_ids_value">Account %1$s · Profile %2$s</string>
+    <string name="onestore_app">ONE store app</string>
+    <string name="ext_sign_in">Sign in</string>
+    <string name="ext_update">Update or install</string>
+    <string name="manage_subscriptions">Manage subscriptions</string>
+    <string name="store_code">Store code for the server API</string>
+    <string name="installed_from">Installed from</string>
+    <string name="installed_from_desc">No connection needed</string>
+    <string name="monthly_title">Monthly pass auto-renewal</string>
+    <string name="monthly_not_owned">You don\'t own the monthly pass. Buy it on the Purchase screen</string>
+    <string name="monthly_renewing">Auto-renewing</string>
+    <string name="monthly_canceled">Renewal canceled</string>
+    <string name="reactivate">Reactivate</string>
+    <string name="cancel_renewal">Cancel renewal</string>
+    <string name="monthly_note">CANCEL stops payment from the next billing date. REACTIVATE undoes a cancellation. Only one is enabled, based on the current state.</string>
+    <string name="account_ids_title">Account identifiers on a purchase</string>
+    <string name="account_ids_empty">No purchases</string>
+    <string name="account_ids_note">Returns the values passed in GooglePlayPurchaseOptions when buying.</string>
+</resources>

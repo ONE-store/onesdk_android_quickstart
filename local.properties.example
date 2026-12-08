@@ -1,0 +1,22 @@
+# Copy to local.properties in this folder (it is not in git). The build reads these values only at build time.
+# Every key is optional: without them the app builds with a placeholder package, the debug key and no license key.
+
+# ONEsdk BOM version (default 1.0.0). Also settable as -Ponesdk.bom=<version>
+#onesdk.bom=1.0.0
+
+# ONE store debug binding target (onestore_03 for Billing Lab). Default onestore_00
+#onesdk.sample.devOption=onestore_00
+
+# Per store (onestore, googleplay): the test app registered in that store
+# - applicationId: package name of the test app
+# - signing.properties: path of a signing file with storeFile, storePassword, keyAlias, keyPassword
+#   (relative to this folder; keep it out of git)
+# - licenseKey: license key of that app
+#onesdk.sample.onestore.applicationId=
+#onesdk.sample.onestore.signing.properties=
+#onesdk.sample.onestore.licenseKey=
+#onesdk.sample.googleplay.applicationId=
+#onesdk.sample.googleplay.signing.properties=
+#onesdk.sample.googleplay.licenseKey=
+
+# sdk.dir: Android Studio writes it, or set ANDROID_HOME instead

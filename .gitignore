@@ -1,0 +1,23 @@
+# Gradle and build outputs
+.gradle/
+.kotlin/
+build/
+/captures
+.externalNativeBuild
+.cxx/
+
+# IDE
+.idea/
+*.iml
+
+# OS
+.DS_Store
+
+# Local settings (license keys, signing paths) and signing files - never commit them
+local.properties
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+*.signing.properties
+onesdk-demo-release.properties
