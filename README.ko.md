@@ -12,7 +12,7 @@ ONEsdk로 앱에 **인앱 결제**를 붙이는 작은 Android 앱입니다. 코
 
 ONEsdk는 현재 인앱 결제 SDK입니다. 다른 기능은 이후 버전에서 추가됩니다.
 
-- **문서:** [ONEsdk Android 개발자 가이드](https://onestore-dev.gitbook.io/dev/tools/onesdk/android)
+- **문서:** [ONEsdk Android 개발자 가이드](https://onestore-dev.gitbook.io/dev/tools/onesdk/android) ([English](https://onestore-dev.gitbook.io/dev/eng/tools/onesdk/android), [简体中文](https://onestore-dev.gitbook.io/dev/chi/tools/onesdk/android), [繁體中文](https://onestore-dev.gitbook.io/dev/cht/tools/onesdk/android))
 - **이 샘플이 쓰는 ONEsdk 버전:** [`gradle/libs.versions.toml`](gradle/libs.versions.toml)의 `onesdkBom`
 
 | 홈 | 결제 | 구매 내역 | 스토어 확장 |

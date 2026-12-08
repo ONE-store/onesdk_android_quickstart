@@ -12,7 +12,7 @@ A small Android app that adds **in-app purchases** to an app with ONEsdk. One co
 
 ONEsdk is an in-app purchase SDK today. Other features will come in later versions.
 
-- **Documentation:** [ONEsdk developer guide for Android](https://onestore-dev.gitbook.io/dev/eng/tools/onesdk/android) (also in [한국어](https://onestore-dev.gitbook.io/dev/tools/onesdk/android))
+- **Documentation:** [ONEsdk developer guide for Android](https://onestore-dev.gitbook.io/dev/eng/tools/onesdk/android) (also in [한국어](https://onestore-dev.gitbook.io/dev/tools/onesdk/android), [简体中文](https://onestore-dev.gitbook.io/dev/chi/tools/onesdk/android), [繁體中文](https://onestore-dev.gitbook.io/dev/cht/tools/onesdk/android))
 - **ONEsdk version used here:** `onesdkBom` in [`gradle/libs.versions.toml`](gradle/libs.versions.toml)
 
 | Home | Purchase | Purchases | Store extensions |
