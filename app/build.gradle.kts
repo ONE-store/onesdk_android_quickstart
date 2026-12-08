@@ -4,8 +4,7 @@
 //
 // Flavor dimension "store": onestore and googleplay. Each flavor adds only that store's adapter.
 //
-// [Build properties - set in local.properties (not in git) or as -P<key>=<value> on the command line (-P wins)]
-//   onesdk.bom              ONEsdk BOM version. Default 1.0.0; set it to try another version, such as a release candidate
+// The ONEsdk version is the BOM version in gradle/libs.versions.toml (onesdkBom).
 //
 // [local.properties only - values read only to run this sample, at build time; they are not kept in the repository or logs]
 //   onesdk.sample.<flavor>.applicationId       package of the test app registered in that store (default com.onestorecorp.onesdk.quickstart.<flavor>)
@@ -14,7 +13,7 @@
 //                                              Without it, the debug key
 //   onesdk.sample.<flavor>.licenseKey          that store's license key. This sample keeps it in the build config for convenience.
 //                                              A key in a code constant or BuildConfig can be read as is by decompiling the app
-//   onesdk.sample.devOption                    ONE store debug binding target (onestore_03 is Billing Lab). Default onestore_00
+//   onesdk.sample.devOption                    ONE store debug binding target: onestore_00 (Korea, default) or onestore_01 (global)
 // =====================================================================
 
 import java.io.File
@@ -33,9 +32,7 @@ fun localProp(key: String): String? = localProperties.getProperty(key)?.trim()?.
 fun flavorProp(flavor: String, key: String): String? = localProp("onesdk.sample.$flavor.$key")
 
 val stores = listOf("onestore", "googleplay")
-val bomVersion = providers.gradleProperty("onesdk.bom").orNull?.trim()?.takeIf { it.isNotEmpty() }
-    ?: localProp("onesdk.bom")
-    ?: "1.0.0"
+val bomVersion = libs.versions.onesdkBom.get()
 
 android {
     namespace = "com.onestorecorp.onesdk.quickstart"
@@ -131,9 +128,9 @@ dependencies {
 
     testImplementation(libs.junit)
 
-    // SDK - the BOM (onesdk.bom) aligns the versions of the ONEsdk modules
+    // SDK - the BOM (onesdkBom in gradle/libs.versions.toml) aligns the versions of the ONEsdk modules
     fun sdk(artifact: String) = "com.onestorecorp.onesdk:$artifact"
-    implementation(platform("com.onestorecorp.onesdk:onesdk-bom:$bomVersion"))
+    implementation(platform(libs.onesdk.bom))
     implementation(sdk("onesdk"))
     // one store adapter per flavor; the adapter brings in the store-neutral implementation (onesdk-purchase)
     "onestoreImplementation"(sdk("onesdk-purchase-onestore"))

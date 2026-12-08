@@ -1,49 +1,42 @@
-# ONEsdk Quickstart sample
+# ONEsdk Quickstart: in-app purchases
 
-A small app that shows how to use ONEsdk from start to finish: initialize and connect, look up products, buy them with or without options, change a subscription, consume or acknowledge purchases, and use each store's own features.
+[![Maven Central](https://img.shields.io/maven-central/v/com.onestorecorp.onesdk/onesdk-bom?label=ONEsdk%20BOM)](https://central.sonatype.com/artifact/com.onestorecorp.onesdk/onesdk-bom)
+[![License: MIT-0](https://img.shields.io/badge/license-MIT--0-blue)](LICENSE.txt)
+![Min API 23](https://img.shields.io/badge/minSdk-23-brightgreen)
+[![Stores: ONE store | Google Play](https://img.shields.io/badge/stores-ONE%20store%20%7C%20Google%20Play-6750A4)](#what-this-sample-shows)
+[![Docs](https://img.shields.io/badge/docs-developer%20guide-blue)](https://onestore-dev.gitbook.io/dev/eng/tools/onesdk/android)
 
-The same code builds for ONE store and Google Play. Each build flavor adds only that store's adapter.
+English | [한국어](README.ko.md)
 
-## Before you copy this code
+A small Android app that adds **in-app purchases** to an app with ONEsdk. One codebase builds for both ONE store and Google Play.
 
-- **Keep your license key safe.** How you store it, and responsibility for it, are yours. This sample keeps the key in the build config for convenience. Keep the key from being exposed: a key in a code constant or `BuildConfig` can be read as is by decompiling the app. Replace `LicenseKeySource` with your own way of getting the key.
-- **Verify on your server before giving the item.** Before giving the item for a purchase, send its purchase token to your server and verify it with the store's server API (ONE store server API, Google Play Developer API). This sample has no server, so it skips this step; the place is marked in `PurchaseFlow.handle`.
-- **Give the item, then consume or acknowledge, right after a purchase.** To show each call on its own, this sample only buys on the Purchase screen ("Purchase complete"), and calls `consume` or `acknowledge` from the Purchases screen. It gives no items. Your app gives the item and calls `PurchaseFlow.handle` as soon as a purchase succeeds, and for purchases from the purchase update listener: the store refunds a purchase that is not consumed or acknowledged within 3 days. Give the item once per `purchaseToken`, by the quantity on the purchase (`PurchaseData.quantity()`); the same purchase can arrive more than once.
-- **Finish unconfirmed purchases at start.** This sample lists them, with every other purchase the store returns, each time the Purchases screen opens and when you pull its list down. Your app should run the same query when it starts, so purchases interrupted by a closed app are finished without the user asking.
+ONEsdk is an in-app purchase SDK today. Other features will come in later versions.
 
-## Screens and files
+- **Documentation:** [ONEsdk developer guide for Android](https://onestore-dev.gitbook.io/dev/eng/tools/onesdk/android) (also in [한국어](https://onestore-dev.gitbook.io/dev/tools/onesdk/android))
+- **ONEsdk version used here:** `onesdkBom` in [`gradle/libs.versions.toml`](gradle/libs.versions.toml)
 
-A bottom navigation bar moves between Home and three screens (Purchase and Purchases are enabled once connected). Each screen's SDK calls live in one feature file, so you can read a feature from start to finish in that file. The screens (`ui/`) make no SDK call themselves.
-
-The app is the `app` module: the ONEsdk dependencies are in `app/build.gradle.kts`, and the files below are in `app/src/main/java/com/onestorecorp/onesdk/quickstart/`.
-
-| Screen | Feature file | SDK calls | Guide page |
+| Home | Purchase | Purchases | Store extensions |
 |---|---|---|---|
-| (app start) | `QuickstartApplication.kt` | `setDebugLog` · `initialize` · `configure` | `project-setup.md` |
-| Home: connection card | `Connection.kt` | `connect`, sign-in and update screens on `STORE_ACTION_REQUIRED` | `project-setup.md` · `onestore/store-actions.md` |
-| Purchase | `ProductQuery.kt` | `queryProductDetails` | `purchase/query-products.md` |
-| Purchase | `PurchaseFlow.kt` | `purchase`, subscription change, `launchManageSubscription` (one call for both stores); `handle`: server verification and item hooks → `consume` / `acknowledge` | `purchase/buy-and-confirm.md` · `purchase/subscriptions.md` |
-| Purchase options sheet | `PurchaseOptions.kt` | `PurchaseParams.quantity`, `OneStorePurchaseOptions`, `GooglePlayPurchaseOptions` | `build-for-google-play.md` |
-| Purchases | `PurchaseRestore.kt` | `queryPurchases` (every purchase the store returns), the purchase update listener; the consume and acknowledge buttons call `PurchaseFlow.handle` | `purchase/pending-purchases.md` |
-| Store extensions (ONE store build) | `OneStoreFeatures.kt` | license check, sign-in, update, store code for the server API, installing store, monthly pass auto-renewal | `onestore/license-check.md` |
-| Store extensions (Google Play build) | `GooglePlayFeatures.kt` | account identifiers on a purchase | `build-for-google-play.md` |
+| <img src="docs/images/en/home.png" width="200" alt="Home screen: connected to ONE store, with links to the Purchase, Purchases and Store extensions screens"> | <img src="docs/images/en/purchase.png" width="200" alt="Purchase screen: coin packs and subscriptions with prices from the store"> | <img src="docs/images/en/purchases.png" width="200" alt="Purchases screen: purchases to finish, with acknowledge and consume buttons"> | <img src="docs/images/en/store-extensions-onestore.png" width="200" alt="Store extensions screen in the ONE store build: license check, sign-in, update and store code"> |
 
-Two more files are not SDK code:
+- **Purchases:** ① a purchase that is not confirmed yet; the store refunds it if it is not confirmed within 3 days. ② `acknowledge` or `consume` confirms it.
+- **Store extensions:** ① `storeExtensions(…)` returns the ONE store features, and `null` in other store builds. ② Features of the ONE store app: sign-in, update or install, and the store code for the server API.
 
-- `Products.kt` — the product IDs, and whether each is consumed by default (coin packs) or acknowledged (subscriptions, monthly pass). On the Purchases screen a coin pack can also be acknowledged first and consumed later.
-- `Inventory.kt` — the subscriptions and the monthly pass the user owns, as `queryPurchases` last returned them.
+## What this sample shows
 
-Things to notice:
+The purchase flow, in the order your app runs it:
 
-- Prices and names come from the store (`ProductDetails.formattedPrice()` and `title()`), in the store's currency. The app makes none of its own.
-- Choosing a subscription while you own another one opens the Change subscription sheet, because buying without replacing charges both.
-- `storeExtensions(…)` returns `null` in another store's build, so one `null` check decides what the Store extensions screen shows, and which store the badge at the top right of every screen names.
-- Purchases made outside the app (for example a promo code redeemed in the Play Store app) exist only on Google Play; they arrive through the purchase update listener.
-- The monthly pass (`a500`) is a ONE store monthly product (`ProductType.AUTO`). This type is deprecated: ONE store no longer accepts new monthly products. It is here for apps that already sell them; register new subscriptions as `SUBS`.
+1. **Initialize and connect** to the store when the app starts.
+2. **Query products**: names and prices come from the store.
+3. **Purchase**, with options such as quantity, and change a subscription.
+4. **Consume or acknowledge** the purchase.
+5. **Finish unconfirmed purchases** by querying purchases and listening for purchase updates.
 
-## Building this sample
+Each build flavor (`onestore`, `googleplay`) adds only that store's adapter. The app code is the same.
 
-You need JDK 17 and the Android SDK (Android Studio installs it; otherwise set `ANDROID_HOME`). All dependencies come from Maven Central and Google's Maven repository.
+## Building
+
+You need JDK 17 and the Android SDK. Android Studio installs the SDK; without it, set `ANDROID_HOME`. All dependencies come from Maven Central and Google's Maven repository.
 
 ```bash
 git clone https://github.com/ONE-store/onesdk_android_quickstart.git
@@ -53,26 +46,78 @@ cd onesdk_android_quickstart
 ./gradlew testOnestoreDebugUnitTest testGoogleplayDebugUnitTest
 ```
 
-You can also open the folder in Android Studio and pick a variant (`onestoreDebug` or `googleplayDebug`) in Build Variants.
+In Android Studio, open the folder and pick a variant (`onestoreDebug` or `googleplayDebug`) in Build Variants.
 
-The ONEsdk version is set by its BOM, `1.0.0` by default. To try another version, set `onesdk.bom`: `./gradlew -Ponesdk.bom=<version> assembleOnestoreDebug`, or the same key in `local.properties`.
+## Running on a device
 
-## Running this sample
+To buy test products, the build must match a test app registered in the store, and the products in `Products.kt` must be registered in that app.
 
-To buy test products, the build must match a test app registered in the store, with the products in `Products.kt` registered. For this sample only, set these keys in `local.properties` in the project folder (not in git; copy `local.properties.example`). `<flavor>` is `onestore` or `googleplay`.
+1. Copy `local.properties.example` to `local.properties` in the project folder. It is not in git.
+2. Set the keys below. `<flavor>` is `onestore` or `googleplay`.
+3. Sign in with a test account: a ONE store test ID, or a Google Play license tester.
 
-| Key | Meaning |
+| Key | Value |
 |---|---|
 | `onesdk.sample.<flavor>.applicationId` | Package name of the registered test app |
 | `onesdk.sample.<flavor>.signing.properties` | Path of the signing file (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`), relative to the project folder |
 | `onesdk.sample.<flavor>.licenseKey` | License key of that app |
-| `onesdk.sample.devOption` | ONE store debug binding target (`onestore_03` for Billing Lab) |
+| `onesdk.sample.devOption` | ONE store target for debug builds: `onestore_00` (Korea, default) or `onestore_01` (global) |
 
-Without a license key the Home screen stays at "Waiting for the license key" and purchases do not start. You also need a test account: a ONE store test ID, or a Google Play license tester.
+Without a license key, the Home screen stays at "Waiting for the license key" and purchases do not start.
 
 To see what the SDK does, read its log: `adb logcat -s OneSDK`.
 
-For the full documentation, see the ONEsdk developer guide<!-- TODO(guide-url) -->. The guide page paths in the table above, and at the top of each feature file, are relative to the guide's English pages.
+## Code tour
+
+The app is the `app` module. The ONEsdk dependencies are in `app/build.gradle.kts`, and the source files are in `app/src/main/java/com/onestorecorp/onesdk/quickstart/`.
+
+Each step's SDK calls live in one feature file, so you can read a step from start to finish in that file. The screens (`ui/`) make no SDK calls themselves. Each feature file names its guide pages at the top. The Guide page column names pages of the developer guide above.
+
+| Step | Screen | Feature file | SDK calls | Guide page |
+|---|---|---|---|---|
+| Initialize | (app start) | `QuickstartApplication.kt` | `setDebugLog`, `initialize`, `configure` | Dependencies and initialization |
+| Connect | Home | `Connection.kt` | `connect`; sign-in and update screens on `STORE_ACTION_REQUIRED` | Dependencies and initialization, Handling ONE store sign-in and update screens |
+| Query products | Purchase | `ProductQuery.kt` | `queryProductDetails` | Querying products |
+| Purchase | Purchase | `PurchaseFlow.kt` | `purchase`, subscription change, `launchManageSubscription`; `handle`: server verification and item hooks, then `consume` or `acknowledge` | Requesting and processing purchases, Selling and changing subscriptions |
+| Purchase options | Purchase options sheet | `PurchaseOptions.kt` | `PurchaseParams.quantity`, `OneStorePurchaseOptions`, `GooglePlayPurchaseOptions` | Building for Google Play |
+| Finish purchases | Purchases | `PurchaseRestore.kt` | `queryPurchases`, the purchase update listener; the consume and acknowledge buttons call `PurchaseFlow.handle` | Cleaning up unacknowledged purchases and restoring purchases |
+
+Two more files hold data, not SDK calls:
+
+- `Products.kt`: the product IDs, and whether each is consumed (coin packs) or acknowledged (subscriptions, monthly pass).
+- `Inventory.kt`: the subscriptions and the monthly pass the user owns, as `queryPurchases` last returned them.
+
+Things to notice:
+
+- Prices and names come from the store (`ProductDetails.formattedPrice()` and `title()`), in the store's currency.
+- Choosing a subscription while you own another one opens the Change subscription sheet, because buying without replacing charges both.
+- Purchases made outside the app, such as a promo code redeemed in the Play Store app, arrive through the purchase update listener (Google Play only).
+
+### Store-specific features
+
+The Store extensions screen shows features that only one store has. `storeExtensions(…)` returns `null` in the other store's build, so one `null` check decides what the screen shows.
+
+| Build | Feature file | Features | Guide page |
+|---|---|---|---|
+| ONE store | `OneStoreFeatures.kt` | License check, sign-in, update, store code for the server API, installing store, monthly pass auto-renewal | License check |
+| Google Play | `GooglePlayFeatures.kt` | Account identifiers on a purchase | Building for Google Play |
+
+The monthly pass (`a500`) is a ONE store monthly product (`ProductType.AUTO`). This type is deprecated: ONE store no longer accepts new monthly products. It is here for apps that already sell them; register new subscriptions as `SUBS`.
+
+## Before you copy this code
+
+Purchases:
+
+- **Verify on your server before giving the item.** Send the purchase token to your server and verify it with the store's server API (ONE store server API, Google Play Developer API). This sample has no server, so it skips this step; the place is marked in `PurchaseFlow.handle`.
+- **Give the item, then consume or acknowledge it right away.** The store refunds a purchase that is not consumed or acknowledged within 3 days. Call `PurchaseFlow.handle` as soon as a purchase succeeds, and for purchases from the purchase update listener.
+- **Give the item once per `purchaseToken`**, by the quantity on the purchase (`PurchaseData.quantity()`). The same purchase can arrive more than once.
+- **Finish unconfirmed purchases when the app starts.** Query purchases at start, so purchases interrupted by a closed app are finished without the user asking.
+
+This sample splits these steps so you can see each call on its own: the Purchase screen only buys, and the Purchases screen calls `consume` or `acknowledge`. It gives no items. It queries purchases each time the Purchases screen opens and when you pull its list down.
+
+Also:
+
+- **Keep your license key safe.** This sample keeps the key in the build config for convenience, but a key in a code constant or `BuildConfig` can be read by decompiling the app. How you store the key, and responsibility for it, are yours. Replace `LicenseKeySource` with your own way of getting the key.
 
 ## License
 

@@ -1,6 +1,7 @@
 # Build tool and library versions of the ONEsdk Quickstart sample - stable releases only (no alpha, beta or rc).
-# The ONEsdk version is not here: build.gradle.kts sets the ONEsdk BOM version (onesdk.bom).
+# onesdkBom is the ONEsdk version: the BOM aligns the versions of the ONEsdk modules.
 [versions]
+onesdkBom = "1.0.0"
 agp = "9.4.1"
 kotlin = "2.4.21"
 composeBom = "2026.09.00"
@@ -10,6 +11,7 @@ lifecycle = "2.11.0"
 junit = "4.13.2"
 
 [libraries]
+onesdk-bom = { module = "com.onestorecorp.onesdk:onesdk-bom", version.ref = "onesdkBom" }
 androidx-compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
 androidx-compose-ui = { module = "androidx.compose.ui:ui" }
 androidx-compose-foundation = { module = "androidx.compose.foundation:foundation" }

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Debug only: the ONE store binding target (onestore:dev_option) is onesdk.sample.devOption in local.properties -
-     onestore_00 (Korea) by default, onestore_03 for Billing Lab. Only the ONE store SDK reads it; googleplay builds ignore it -->
+     onestore_00 (Korea) by default, onestore_01 (global). Only the ONE store SDK reads it; googleplay builds ignore it -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application>
         <meta-data
