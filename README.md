@@ -22,6 +22,26 @@ ONEsdk is an in-app purchase SDK today. Other features will come in later versio
 - **Purchases:** ① a purchase that is not confirmed yet; the store refunds it if it is not confirmed within 3 days. ② `acknowledge` or `consume` confirms it.
 - **Store extensions:** ① `storeExtensions(…)` returns the ONE store features, and `null` in other store builds. ② Features of the ONE store app: sign-in, update or install, and the store code for the server API.
 
+## Add ONEsdk to your app
+
+ONEsdk is on Maven Central. Make sure `settings.gradle.kts` lists `google()` and `mavenCentral()`, then set the version **only on the BOM** (`onesdk-bom`). The latest version is on the Maven Central badge above.
+
+```kotlin
+// app/build.gradle.kts
+dependencies {
+    implementation(platform("com.onestorecorp.onesdk:onesdk-bom:<version>"))
+    implementation("com.onestorecorp.onesdk:onesdk")
+    implementation("com.onestorecorp.onesdk:onesdk-purchase-onestore")      // ONE store build
+    // implementation("com.onestorecorp.onesdk:onesdk-purchase-googleplay") // Google Play build
+}
+```
+
+- `onesdk`: always add it. It has `OneSdk.initialize` and `OneSdk.purchase`.
+- Store adapter: one per build, for the store that build sells through. It brings in the store's SDK (ONE store IAP SDK or Play Billing Library), so don't add that yourself.
+- To build for both stores from one codebase, add the adapters per flavor (`onestoreImplementation`, `googleplayImplementation`), as `app/build.gradle.kts` in this sample does.
+
+For flavors, minSdk and initialization, see "Dependencies and initialization" in the developer guide.
+
 ## What this sample shows
 
 The purchase flow, in the order your app runs it:

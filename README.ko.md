@@ -22,6 +22,26 @@ ONEsdk는 현재 인앱 결제 SDK입니다. 다른 기능은 이후 버전에�
 - **구매 내역:** ① 아직 확인되지 않은 구매입니다. 3일 안에 확인하지 않으면 스토어가 환불합니다. ② `acknowledge` 또는 `consume`으로 확인합니다.
 - **스토어 확장:** ① `storeExtensions(…)`가 원스토어 기능을 돌려줍니다. 다른 스토어 빌드에서는 `null`입니다. ② 원스토어 앱 기능: 로그인, 업데이트 또는 설치, 서버 API용 스토어 코드.
 
+## 앱에 ONEsdk 추가하기
+
+ONEsdk는 Maven Central에 있습니다. `settings.gradle.kts`에 `google()`과 `mavenCentral()`이 있는지 확인하고, 버전은 **BOM(`onesdk-bom`)에만** 지정합니다. 최신 버전은 위의 Maven Central 배지에서 확인할 수 있습니다.
+
+```kotlin
+// app/build.gradle.kts
+dependencies {
+    implementation(platform("com.onestorecorp.onesdk:onesdk-bom:<version>"))
+    implementation("com.onestorecorp.onesdk:onesdk")
+    implementation("com.onestorecorp.onesdk:onesdk-purchase-onestore")      // 원스토어 빌드
+    // implementation("com.onestorecorp.onesdk:onesdk-purchase-googleplay") // Google Play 빌드
+}
+```
+
+- `onesdk`: 항상 추가합니다. `OneSdk.initialize`와 `OneSdk.purchase`가 들어 있습니다.
+- 스토어 어댑터: 빌드마다 하나, 그 빌드가 결제하는 스토어의 것을 추가합니다. 어댑터가 스토어 SDK(원스토어 IAP SDK 또는 Play Billing Library)를 함께 가져오므로 따로 추가하지 않습니다.
+- 코드 하나로 두 스토어용 빌드를 만들려면 이 샘플의 `app/build.gradle.kts`처럼 플레이버별로 어댑터를 추가합니다(`onestoreImplementation`, `googleplayImplementation`).
+
+플레이버 · minSdk · 초기화는 개발자 가이드의 「의존성과 초기화」를 참고하십시오.
+
 ## 이 샘플이 보여 주는 것
 
 앱이 실제로 실행하는 순서대로 결제 흐름을 보여 줍니다.
